@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Just for demo — remove if you have style.css */
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .calculator {
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .calculator input {
+            font-size: 20px;
+            margin: 5px;
+            padding: 10px;
+            width: 60px;
+        }
+        .display input {
+            width: 260px;
+            text-align: right;
+            font-size: 24px;
+        }
+        .operator {
+            background: orange;
+            color: white;
+        }
+        .equal {
+            background: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="calculator">
+            <form name="calcForm">
+                <div class="display">
+                    <input type="text" name="display" readonly>
+                </div>
+
+                <div>
+                    <input type="button" value="AC" onclick="clearDisplay()" class="operator">
+                    <input type="button" value="DE" onclick="deleteChar()" class="operator">
+                    <input type="button" value="." onclick="appendValue('.')">
+                    <input type="button" value="/" onclick="appendValue('/')">
+                </div>
+
+                <div>
+                    <input type="button" value="7" onclick="appendValue('7')">
+                    <input type="button" value="8" onclick="appendValue('8')">
+                    <input type="button" value="9" onclick="appendValue('9')">
+                    <input type="button" value="X" onclick="appendValue('*')" class="operator">
+                </div>
+
+                <div>
+                    <input type="button" value="4" onclick="appendValue('4')">
+                    <input type="button" value="5" onclick="appendValue('5')">
+                    <input type="button" value="6" onclick="appendValue('6')">
+                    <input type="button" value="-" onclick="appendValue('-')" class="operator">
+                </div>
+
+                <div>
+                    <input type="button" value="1" onclick="appendValue('1')">
+                    <input type="button" value="2" onclick="appendValue('2')">
+                    <input type="button" value="3" onclick="appendValue('3')">
+                    <input type="button" value="+" onclick="appendValue('+')" class="operator">
+                </div>
+
+                <div>
+                    <input type="button" value="0" onclick="appendValue('0')">
+                    <input type="button" value="00" onclick="appendValue('00')">
+                    <input type="button" value="=" onclick="calculateResult()" class="equal operator">
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const display = document.forms['calcForm']['display'];
+
+        function appendValue(val) {
+            display.value += val;
+        }
+
+        function clearDisplay() {
+            display.value = '';
+        }
+
+        function deleteChar() {
+            display.value = display.value.toString().slice(0, -1);
+        }
+
+        function calculateResult() {
+            try {
+                // Safer: allow only numbers and operators
+                if (/^[0-9+\-*/.() ]+$/.test(display.value)) {
+                    display.value = eval(display.value);
+                } else {
+                    alert("Invalid Expression!");
+                }
+            } catch {
+                alert("Error in calculation");
+            }
+        }
+    </script>
+</body>
+</html>
